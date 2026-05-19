@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breakthrough with Rod Parsley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ─────────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────────── */
+:root {
+  --ink:       #070B12;
+  --ink-mid:   #0F1824;
+  --ink-soft:  #18273A;
+  --ash:       #1E2D3D;
+  --gold:      #C8A45A;
+  --gold-lt:   #E2C07A;
+  --gold-dim:  rgba(200,164,90,.18);
+  --ember:     #B83232;
+  --cream:     #F5EFE3;
+  --paper:     #FAF7F2;
+  --mist:      rgba(245,239,227,.07);
+  --line:      rgba(200,164,90,.18);
+  --white:     #FFFFFF;
+  --ff-display:'Playfair Display', Georgia, serif;
+  --ff-body:   'Outfit', sans-serif;
+  --ff-stamp:  'Bebas Neue', sans-serif;
+  --ease-out:  cubic-bezier(.22,.68,0,1.2);
+  --ease-silk: cubic-bezier(.4,0,.2,1);
+}
+
+/* ─────────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:var(--ff-body);
+  background:var(--ink);
+  color:var(--cream);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--ff-body);cursor:pointer;border:none;background:none}
+input,textarea{font-family:var(--ff-body)}
+
+/* ─────────────────────────────────────────────
+   SCROLLBAR
+───────────────────────────────────────────── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ─────────────────────────────────────────────
+   NOISE OVERLAY
+───────────────────────────────────────────── */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:9999;
+  pointer-events:none;
+  opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:300px;
+}
+
+/* ─────────────────────────────────────────────
+   UTILITY
+───────────────────────────────────────────── */
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}
+
+.label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--ff-body);font-size:10.5px;font-weight:600;
+  letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);
+}
+.label::before{content:'';width:28px;height:1px;background:var(--gold);flex-shrink:0}
+
+.h-display{
+  font-family:var(--ff-display);
+  font-size:clamp(36px,5.5vw,72px);
+  font-weight:900;line-height:1.0;
+  color:var(--white);
+  letter-spacing:-.02em;
+}
+.h-display em{font-style:italic;color:var(--gold)}
+
+/* ─────────────────────────────────────────────
+   BUTTONS — all uniform width system
+───────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 32px;
+  font-family:var(--ff-body);font-size:12px;font-weight:600;
+  letter-spacing:1.8px;text-transform:uppercase;
+  border-radius:2px;
+  border:1.5px solid transparent;
+  cursor:pointer;
+  transition:transform .22s var(--ease-out),
+             box-shadow .22s,
+             background .22s,
+             color .22s,
+             border-color .22s;
+  white-space:nowrap;
+  min-width:160px;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{
+  background:var(--gold);color:var(--ink);border-color:var(--gold);
+}
+.btn-primary:hover{background:var(--gold-lt);box-shadow:0 8px 28px rgba(200,164,90,.35)}
+.btn-ghost{
+  background:transparent;color:var(--cream);border-color:rgba(245,239,227,.3);
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-ghost-gold{
+  background:transparent;color:var(--gold);border-color:var(--gold);
+}
+.btn-ghost-gold:hover{background:var(--gold);color:var(--ink)}
+.btn-danger{
+  background:linear-gradient(135deg,var(--ember),#D94040);
+  color:#fff;border-color:transparent;
+  box-shadow:0 4px 20px rgba(184,50,50,.3);
+}
+.btn-danger:hover{box-shadow:0 8px 30px rgba(184,50,50,.5);transform:translateY(-3px)}
+.btn-dark{
+  background:var(--ink-mid);color:var(--gold);border-color:var(--gold);
+  font-size:13px;padding:16px 40px;
+}
+.btn-dark:hover{background:var(--gold);color:var(--ink)}
+
+/* ─────────────────────────────────────────────
+   ANNOUNCEMENT BAR
+───────────────────────────────────────────── */
+.ann-bar{
+  background:var(--gold);
+  padding:10px 24px;
+  display:flex;align-items:center;justify-content:center;gap:20px;
+  font-size:12px;font-weight:600;letter-spacing:.6px;color:var(--ink);
+  flex-wrap:wrap;
+  position:relative;z-index:100;
+}
+.ann-bar a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.ann-bar a:hover{opacity:.75}
+.ann-pulse{
+  display:inline-block;width:7px;height:7px;background:var(--ember);
+  border-radius:50%;flex-shrink:0;
+  animation:blink 1.6s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ─────────────────────────────────────────────
+   NAVBAR
+───────────────────────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:990;
+  background:rgba(7,11,18,.92);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;padding:0 24px;
+  height:68px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.nav-logo img{height:38px;width:auto;filter:brightness(1.05)}
+.nav-logo-fallback{
+  display:none;
+  font-family:var(--ff-stamp);font-size:24px;
+  color:var(--gold);letter-spacing:2px;
+}
+.nav-links{
+  display:flex;align-items:center;gap:2px;list-style:none;
+}
+.nav-links a{
+  font-size:12.5px;font-weight:500;letter-spacing:.5px;
+  color:rgba(245,239,227,.65);
+  padding:8px 13px;border-radius:2px;
+  transition:color .18s,background .18s;
+}
+.nav-links a:hover{color:var(--cream);background:var(--mist)}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-actions .btn{padding:9px 20px;font-size:11px;min-width:auto}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  padding:8px;background:none;border:none;
+}
+.hamburger span{
+  display:block;width:22px;height:1.5px;
+  background:var(--cream);border-radius:2px;
+  transition:all .28s;
+}
+
+/* ─────────────────────────────────────────────
+   MOBILE DRAWER
+───────────────────────────────────────────── */
+.drawer{
+  display:none;
+  position:fixed;inset:0;z-index:1200;
+  background:var(--ink-mid);
+  flex-direction:column;
+  padding:72px 28px 36px;
+  overflow-y:auto;
+  gap:0;
+}
+.drawer.open{display:flex}
+.drawer-close{
+  position:absolute;top:16px;right:16px;
+  background:var(--mist);border:1px solid var(--line);
+  color:var(--cream);font-size:20px;
+  padding:8px 14px;border-radius:2px;
+}
+.drawer a{
+  font-size:18px;font-weight:500;
+  color:rgba(245,239,227,.8);
+  padding:16px 0;
+  border-bottom:1px solid rgba(245,239,227,.06);
+  display:block;
+  transition:color .18s,padding-left .18s;
+}
+.drawer a:hover{color:var(--gold);padding-left:6px}
+.drawer-btns{
+  margin-top:28px;display:flex;flex-direction:column;gap:12px;
+}
+.drawer-btns .btn{width:100%}
+
+/* ─────────────────────────────────────────────
+   HERO — CINEMATIC SLIDER
+───────────────────────────────────────────── */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:var(--ink);
+}
+
+/* Slide layers */
+.hero-slides{position:absolute;inset:0;z-index:0}
+.hslide{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center 18%;
+  opacity:0;
+  transition:opacity 1.6s ease;
+}
+.hslide.on{opacity:1;animation:kzoom 9s ease-in-out forwards}
+@keyframes kzoom{from{transform:scale(1.05)}to{transform:scale(1.0)}}
+
+/* Multi-layer gradient: left panel = nearly opaque, right = more transparent */
+.hero-veil{
+  position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(100deg,
+      rgba(7,11,18,.97) 0%,
+      rgba(7,11,18,.88) 38%,
+      rgba(7,11,18,.55) 62%,
+      rgba(7,11,18,.35) 100%),
+    linear-gradient(to top, rgba(7,11,18,.8) 0%, transparent 35%);
+}
+/* Gold tint on right side */
+.hero-tint{
+  position:absolute;inset:0;z-index:2;
+  background:radial-gradient(ellipse 60% 80% at 75% 45%, rgba(200,164,90,.09), transparent);
+  pointer-events:none;
+}
+
+/* Vertical gold accent line */
+.hero-line{
+  position:absolute;left:calc(50% - 2px);top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom, transparent, rgba(200,164,90,.25), transparent);
+  z-index:3;pointer-events:none;
+  display:none; /* shown ≥1100px */
+}
+
+.hero-body{
+  position:relative;z-index:4;
+  width:100%;max-width:1180px;
+  padding:100px 24px 80px;
+  display:grid;
+  grid-template-columns:1fr 380px;
+  gap:56px;
+  align-items:center;
+}
+
+/* Left column */
+.hero-text{max-width:580px}
+.hero-kicker{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:28px;
+  opacity:0;animation:fadeUp .8s .2s var(--ease-out) forwards;
+}
+.hero-kicker-line{width:40px;height:1px;background:var(--gold)}
+.hero-kicker span{
+  font-size:10.5px;font-weight:600;letter-spacing:3.5px;
+  text-transform:uppercase;color:var(--gold);
+}
+.hero-title{
+  font-family:var(--ff-display);
+  font-size:clamp(52px,8.5vw,96px);
+  font-weight:900;line-height:.95;
+  letter-spacing:-.03em;
+  color:var(--white);
+  margin-bottom:28px;
+  opacity:0;animation:fadeUp .9s .35s var(--ease-out) forwards;
+  text-shadow:0 2px 30px rgba(0,0,0,.5);
+}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-title .thin{font-weight:400;font-style:italic}
+.hero-sub{
+  font-size:clamp(14px,1.6vw,17px);font-weight:300;
+  color:rgba(245,239,227,.68);
+  line-height:1.8;max-width:460px;
+  margin-bottom:40px;
+  opacity:0;animation:fadeUp 1s .5s var(--ease-out) forwards;
+}
+.hero-ctas{
+  display:flex;flex-wrap:wrap;gap:12px;
+  opacity:0;animation:fadeUp 1s .65s var(--ease-out) forwards;
+}
+
+/* TV Card */
+.tv-card{
+  background:rgba(15,24,36,.82);
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow:hidden;
+  backdrop-filter:blur(20px);
+  opacity:0;animation:fadeIn 1.2s .9s ease forwards;
+  flex-shrink:0;
+}
+.tv-head{
+  background:var(--gold);padding:11px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.tv-head span{
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--ink);
+}
+.on-air{
+  display:flex;align-items:center;gap:6px;
+  background:var(--ink);color:var(--gold);
+  font-size:9.5px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;
+}
+.on-dot{width:5px;height:5px;background:#E74C3C;border-radius:50%;animation:blink 1.5s infinite}
+.tv-tabs{
+  display:flex;border-bottom:1px solid var(--line);
+}
+.tv-tab{
+  flex:1;padding:11px 12px;
+  font-size:11.5px;font-weight:600;letter-spacing:.3px;
+  color:rgba(245,239,227,.4);
+  cursor:pointer;text-align:center;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:color .2s,border-color .2s;
+  user-select:none;
+}
+.tv-tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+.tv-panel{display:none;padding:16px}
+.tv-panel.on{display:block}
+.tv-thumb{
+  position:relative;aspect-ratio:16/9;
+  border-radius:4px;overflow:hidden;
+  margin-bottom:14px;background:var(--ink-soft);
+}
+.tv-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;opacity:.82}
+.tv-play{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.22);
+  transition:background .2s;
+}
+.tv-play:hover{background:rgba(0,0,0,.45)}
+.tv-play-circle{
+  width:48px;height:48px;
+  background:rgba(200,164,90,.9);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .2s var(--ease-out);
+}
+.tv-play:hover .tv-play-circle{transform:scale(1.12)}
+.tv-play-circle i{color:var(--ink);font-size:15px;margin-left:3px}
+.tv-show-name{
+  font-family:var(--ff-display);font-size:17px;font-weight:700;
+  color:var(--white);margin-bottom:4px;line-height:1.2;
+}
+.tv-meta{font-size:11.5px;color:rgba(245,239,227,.4);margin-bottom:14px}
+.tv-meta strong{color:var(--gold)}
+.tv-watch{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:11px;
+  background:var(--gold);color:var(--ink);
+  font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  border-radius:3px;transition:background .2s,transform .2s;
+}
+.tv-watch:hover{background:var(--gold-lt);transform:translateY(-1px)}
+
+/* Slide dots */
+.hero-dots{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  z-index:5;display:flex;gap:8px;align-items:center;
+}
+.hdot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(245,239,227,.3);
+  cursor:pointer;border:none;
+  transition:all .3s;
+}
+.hdot.on{background:var(--gold);width:20px;border-radius:3px}
+
+/* ─────────────────────────────────────────────
+   TICKER
+───────────────────────────────────────────── */
+.ticker{
+  background:var(--ink-mid);
+  border-top:2px solid var(--gold);
+  border-bottom:1px solid var(--line);
+  overflow:hidden;padding:13px 0;
+  position:relative;
+}
+.ticker::before,.ticker::after{
+  content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;
+}
+.ticker::before{left:0;background:linear-gradient(to right,var(--ink-mid),transparent)}
+.ticker::after{right:0;background:linear-gradient(to left,var(--ink-mid),transparent)}
+.ticker-track{
+  display:flex;gap:52px;white-space:nowrap;
+  animation:scroll 35s linear infinite;
+}
+.ticker-item{
+  display:flex;align-items:center;gap:14px;
+  font-size:12.5px;font-weight:400;color:rgba(245,239,227,.65);
+  flex-shrink:0;
+}
+.ticker-dot{width:3px;height:3px;background:var(--gold);border-radius:50%;flex-shrink:0}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─────────────────────────────────────────────
+   METRICS BAND
+───────────────────────────────────────────── */
+.metrics{
+  background:var(--ink-mid);
+  border-bottom:1px solid var(--line);
+}
+.metrics-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-left:1px solid var(--line);
+}
+.metric{
+  padding:36px 28px;
+  text-align:center;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  position:relative;overflow:hidden;
+}
+.metric::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .5s var(--ease-silk);
+}
+.metric:hover::after{transform:scaleX(1)}
+.metric-num{
+  font-family:var(--ff-stamp);
+  font-size:clamp(40px,5vw,58px);
+  letter-spacing:1px;color:var(--gold);
+  line-height:1;margin-bottom:6px;
+}
+.metric-lbl{
+  font-size:10.5px;font-weight:600;letter-spacing:2.5px;
+  text-transform:uppercase;color:rgba(245,239,227,.45);
+}
+
+/* ─────────────────────────────────────────────
+   PASTOR SECTION — Split cinematic
+───────────────────────────────────────────── */
+.pastor{overflow:hidden;background:var(--ink)}
+.pastor-grid{
+  display:grid;grid-template-columns:520px 1fr;
+  min-height:680px;
+}
+.pastor-img{
+  position:relative;overflow:hidden;
+}
+.pastor-img img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:top center;
+  filter:brightness(.88) contrast(1.04);
+  transition:transform .8s var(--ease-silk);
+}
+.pastor:hover .pastor-img img{transform:scale(1.03)}
+/* Gradient spill from image to content */
+.pastor-img-fade{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(90deg, transparent 60%, var(--ink) 100%),
+    linear-gradient(to top, var(--ink) 0%, transparent 25%);
+}
+/* Floating year stamp */
+.pastor-stamp{
+  position:absolute;bottom:36px;left:28px;
+  font-family:var(--ff-stamp);font-size:80px;
+  color:rgba(200,164,90,.12);line-height:1;
+  user-select:none;pointer-events:none;
+}
+.pastor-content{
+  padding:72px 60px;
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--ink);
+}
+.pastor-content .label{margin-bottom:20px}
+.pastor-content .h-display{margin-bottom:22px;font-size:clamp(32px,4vw,58px)}
+.pastor-body{
+  font-size:15.5px;font-weight:300;
+  color:rgba(245,239,227,.62);
+  line-height:1.85;margin-bottom:22px;
+}
+.pastor-quote{
+  position:relative;
+  border-left:2px solid var(--gold);
+  padding:16px 22px;
+  margin:26px 0 32px;
+  background:var(--mist);
+  border-radius:0 4px 4px 0;
+}
+.pastor-quote q{
+  display:block;
+  font-family:var(--ff-display);font-style:italic;font-size:18px;
+  color:rgba(245,239,227,.88);line-height:1.6;
+  quotes:none;
+}
+.pastor-quote q::before,.pastor-quote q::after{content:none}
+.openquote{
+  position:absolute;top:-14px;left:14px;
+  font-family:var(--ff-display);font-size:72px;
+  color:var(--gold);opacity:.3;line-height:1;
+}
+.pastor-quote cite{
+  display:block;margin-top:12px;
+  font-size:10.5px;font-weight:600;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);
+  font-style:normal;
+}
+.pastor-chips{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.pastor-chip{
+  padding:8px 18px;border:1px solid var(--line);border-radius:2px;
+  font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(245,239,227,.5);
+  background:var(--mist);
+}
+
+/* ─────────────────────────────────────────────
+   BROADCAST SECTION
+───────────────────────────────────────────── */
+.broadcast{background:var(--paper);padding:96px 24px}
+.broadcast-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:64px;align-items:center;
+}
+.broadcast .label{color:var(--gold)}
+.broadcast .h-display{color:var(--ink)}
+.broadcast .h-display em{color:var(--gold)}
+.broadcast-body{
+  font-size:15.5px;font-weight:300;
+  color:rgba(7,11,18,.62);line-height:1.8;
+  margin-bottom:26px;
+}
+.sched{
+  border:1px solid rgba(7,11,18,.1);
+  border-radius:4px;overflow:hidden;
+  margin-bottom:28px;
+}
+.sched-head{
+  background:var(--ink);padding:12px 18px;
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gold);
+}
+.sched-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 18px;
+  border-bottom:1px solid rgba(7,11,18,.07);
+  gap:12px;
+}
+.sched-row:last-child{border-bottom:none}
+.sched-show{font-weight:500;font-size:13.5px;color:var(--ink)}
+.sched-time{font-size:12px;color:rgba(7,11,18,.45);flex-shrink:0}
+
+/* Video panel */
+.broadcast-video{
+  position:relative;border-radius:6px;
+  overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.2);
+}
+.broadcast-video::before{
+  content:'';
+  position:absolute;inset:-1px;
+  background:linear-gradient(135deg,var(--gold),transparent 60%);
+  border-radius:7px;z-index:-1;
+}
+.bv-thumb{
+  aspect-ratio:16/9;
+  background:var(--ink);overflow:hidden;position:relative;
+}
+.bv-thumb img{
+  width:100%;height:100%;object-fit:cover;object-position:top;
+  transition:transform .5s var(--ease-silk);
+}
+.broadcast-video:hover .bv-thumb img{transform:scale(1.04)}
+.bv-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(7,11,18,.7) 0%, transparent 50%);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;
+  cursor:pointer;
+}
+.bv-overlay:hover .bv-btn{transform:scale(1.1)}
+.bv-btn{
+  width:72px;height:72px;background:var(--gold);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 16px rgba(200,164,90,.15);
+  transition:transform .25s var(--ease-out);
+}
+.bv-btn i{color:var(--ink);font-size:22px;margin-left:4px}
+.bv-overlay span{
+  font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(245,239,227,.75);
+  text-shadow:0 1px 8px rgba(0,0,0,.5);
+}
+
+/* ─────────────────────────────────────────────
+   PHOTO STRIP
+───────────────────────────────────────────── */
+.strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  height:300px;overflow:hidden;
+}
+.strip-cell{position:relative;overflow:hidden;cursor:pointer}
+.strip-cell img{
+  width:100%;height:100%;object-fit:cover;object-position:top;
+  transition:transform .7s var(--ease-silk),filter .4s;
+  filter:brightness(.72) saturate(.9);
+}
+.strip-cell:hover img{transform:scale(1.08);filter:brightness(.9) saturate(1)}
+.strip-veil{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(7,11,18,.7) 0%, transparent 55%);
+}
+.strip-caption{
+  position:absolute;bottom:0;left:0;right:0;padding:16px;
+  font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(245,239,227,.65);
+  transform:translateY(4px);opacity:0;
+  transition:transform .3s,opacity .3s;
+}
+.strip-cell:hover .strip-caption{transform:none;opacity:1}
+
+/* ─────────────────────────────────────────────
+   OFFERS GRID — editorial magazine layout
+───────────────────────────────────────────── */
+.offers{background:var(--ink-mid);padding:96px 24px}
+.offers-grid{
+  max-width:1100px;margin:36px auto 0;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:auto;
+  gap:18px;
+}
+/* Featured — spans 7 cols */
+.offer-feat{grid-column:1/8;grid-row:1/2}
+/* Secondary — spans 5 cols */
+.offer-sec1{grid-column:8/13;grid-row:1/2}
+/* Two bottom full width split */
+.offer-sm1{grid-column:1/5;grid-row:2/3}
+.offer-sm2{grid-column:5/9;grid-row:2/3}
+.offer-sm3{grid-column:9/13;grid-row:2/3}
+
+.ocard{
+  border-radius:6px;overflow:hidden;
+  background:var(--ink);
+  border:1px solid var(--line);
+  display:flex;flex-direction:column;
+  transition:transform .3s var(--ease-out),box-shadow .3s,border-color .3s;
+}
+.ocard:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.3);border-color:rgba(200,164,90,.4)}
+.ocard-img{
+  position:relative;overflow:hidden;
+  background:var(--ash);flex-shrink:0;
+}
+.offer-feat .ocard-img{aspect-ratio:16/8}
+.offer-sec1 .ocard-img{aspect-ratio:16/9}
+.offer-sm1 .ocard-img,
+.offer-sm2 .ocard-img,
+.offer-sm3 .ocard-img{aspect-ratio:16/9}
+.ocard-img img{
+  width:100%;height:100%;object-fit:cover;object-position:top;
+  transition:transform .5s var(--ease-silk);
+}
+.ocard:hover .ocard-img img{transform:scale(1.05)}
+.ocard-badge{
+  position:absolute;top:12px;left:12px;
+  background:var(--gold);color:var(--ink);
+  font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;
+}
+.ocard-body{padding:20px;flex:1;display:flex;flex-direction:column}
+.ocard-tag{
+  font-size:9.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;
+}
+.ocard-title{
+  font-family:var(--ff-display);font-size:20px;font-weight:700;
+  color:var(--white);line-height:1.2;margin-bottom:10px;
+}
+.offer-feat .ocard-title{font-size:26px}
+.ocard-desc{
+  font-size:13.5px;font-weight:300;
+  color:rgba(245,239,227,.5);line-height:1.65;
+  margin-bottom:16px;flex:1;
+}
+.ocard-link{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold);
+  margin-top:auto;
+  transition:gap .2s;
+}
+.ocard:hover .ocard-link{gap:12px}
+.ocard-link i{font-size:10px;transition:transform .2s}
+.ocard:hover .ocard-link i{transform:translateX(3px)}
+
+/* ─────────────────────────────────────────────
+   DEVOTIONAL — dark editorial
+───────────────────────────────────────────── */
+.devot{
+  background:var(--ink);
+  position:relative;overflow:hidden;
+  padding:96px 24px;
+}
+.devot::before{
+  content:'WORD';
+  position:absolute;right:-40px;top:50%;transform:translateY(-50%);
+  font-family:var(--ff-stamp);font-size:340px;
+  color:rgba(200,164,90,.03);line-height:1;
+  user-select:none;pointer-events:none;letter-spacing:-10px;
+}
+.devot-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:72px;align-items:center;
+}
+.devot-card{
+  position:relative;
+  background:var(--ink-mid);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:36px;
+  overflow:hidden;
+}
+.devot-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+}
+.devot-date-row{
+  display:flex;gap:18px;align-items:center;
+  margin-bottom:26px;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--line);
+}
+.devot-cal{
+  background:var(--gold);border-radius:4px;
+  padding:10px 14px;text-align:center;flex-shrink:0;
+  min-width:58px;
+}
+.devot-cal-mon{
+  font-size:9.5px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--ink);margin-bottom:2px;
+}
+.devot-cal-day{font-family:var(--ff-stamp);font-size:30px;color:var(--ink);line-height:1}
+.devot-info h4{
+  font-family:var(--ff-display);font-size:17px;font-weight:700;
+  color:var(--white);line-height:1.2;margin-bottom:4px;
+}
+.devot-info p{font-size:11.5px;color:rgba(245,239,227,.38)}
+.devot-verse{
+  font-family:var(--ff-display);font-style:italic;font-size:19px;
+  color:rgba(245,239,227,.88);line-height:1.65;
+  margin-bottom:10px;
+}
+.devot-ref{
+  font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:18px;
+}
+.devot-excerpt{
+  font-size:13.5px;font-weight:300;
+  color:rgba(245,239,227,.5);line-height:1.7;margin-bottom:22px;
+}
+.devot-text .label{margin-bottom:20px}
+.devot-text .h-display{margin-bottom:20px}
+.devot-text p{
+  font-size:15.5px;font-weight:300;
+  color:rgba(245,239,227,.6);line-height:1.85;margin-bottom:28px;
+}
+
+/* ─────────────────────────────────────────────
+   CAMPAIGNS — masonry-feel grid
+───────────────────────────────────────────── */
+.campaigns{background:var(--ink-mid);padding:96px 24px}
+.campaigns-grid{
+  max-width:1100px;margin:36px auto 0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:1fr 1fr;
+  gap:16px;
+  height:620px;
+}
+.ccard{
+  border-radius:6px;overflow:hidden;
+  position:relative;cursor:pointer;
+}
+.ccard-big{grid-column:1/3;grid-row:1/3}
+.ccard-tall{grid-row:1/3}
+.ccard img{
+  width:100%;height:100%;object-fit:cover;object-position:top;
+  transition:transform .6s var(--ease-silk);
+  filter:brightness(.75);
+}
+.ccard:hover img{transform:scale(1.06);filter:brightness(.9)}
+.ccard-veil{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(7,11,18,.95) 0%, rgba(7,11,18,.3) 55%, transparent 100%);
+}
+.ccard-body{
+  position:absolute;bottom:0;left:0;right:0;padding:22px;
+}
+.ccard-tag{
+  font-size:9.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:6px;
+}
+.ccard-title{
+  font-family:var(--ff-display);font-size:18px;font-weight:700;
+  color:var(--white);line-height:1.2;margin-bottom:10px;
+}
+.ccard-big .ccard-title{font-size:26px}
+.ccard-arrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold);
+  transition:gap .2s;
+}
+.ccard:hover .ccard-arrow{gap:12px}
+
+/* ─────────────────────────────────────────────
+   MINISTRIES — horizontal scroll cards
+───────────────────────────────────────────── */
+.ministries{background:var(--ink);padding:96px 0}
+.ministries .container{padding-bottom:0}
+.min-scroll{
+  display:flex;gap:20px;
+  padding:8px 24px 32px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.min-scroll::-webkit-scrollbar{display:none}
+.mcard{
+  flex:0 0 320px;
+  border-radius:8px;overflow:hidden;
+  background:var(--ink-mid);
+  border:1px solid var(--line);
+  scroll-snap-align:start;
+  display:flex;flex-direction:column;
+  transition:transform .3s var(--ease-out),border-color .3s;
+}
+.mcard:hover{transform:translateY(-6px);border-color:rgba(200,164,90,.45)}
+.mcard-feat{flex:0 0 480px}
+.mcard-img{
+  aspect-ratio:16/9;overflow:hidden;
+  background:var(--ash);position:relative;flex-shrink:0;
+}
+.mcard-feat .mcard-img{aspect-ratio:16/8}
+.mcard-img img{
+  width:100%;height:100%;object-fit:cover;object-position:top;
+  transition:transform .5s var(--ease-silk);
+}
+.mcard:hover .mcard-img img{transform:scale(1.06)}
+.seasonal{
+  position:absolute;top:12px;left:12px;
+  background:linear-gradient(135deg,var(--ember),#D94040);
+  color:#fff;font-size:9.5px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;
+  display:flex;align-items:center;gap:5px;
+}
+.mcard-body{padding:20px;flex:1;display:flex;flex-direction:column}
+.mcard-tag{
+  font-size:9.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;
+}
+.mcard-title{
+  font-family:var(--ff-display);font-size:20px;font-weight:700;
+  color:var(--white);line-height:1.2;margin-bottom:10px;
+}
+.mcard-desc{
+  font-size:13px;font-weight:300;
+  color:rgba(245,239,227,.5);line-height:1.65;margin-bottom:14px;flex:1;
+}
+.mcard-lnk{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold);margin-top:auto;
+  transition:gap .2s;
+}
+.mcard:hover .mcard-lnk{gap:11px}
+.scroll-hint{
+  text-align:center;
+  font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(245,239,227,.3);padding-bottom:12px;
+}
+.scroll-hint i{margin-left:6px}
+
+/* ─────────────────────────────────────────────
+   GIVE SECTION — gold immersive
+───────────────────────────────────────────── */
+.give{
+  position:relative;overflow:hidden;
+  background:var(--gold);
+  padding:96px 24px;
+  text-align:center;
+}
+.give::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 100% at 50% 0%, rgba(255,255,255,.12), transparent),
+    url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40L40 0M-5 5L5-5M35 45L45 35' stroke='%23000' stroke-opacity='.04' stroke-width='1'/%3E%3C/svg%3E");
+}
+.give-inner{position:relative;max-width:680px;margin:0 auto}
+.give .label{color:var(--ink);justify-content:center;margin-bottom:18px}
+.give .label::before{background:var(--ink)}
+.give-heading{
+  font-family:var(--ff-display);
+  font-size:clamp(38px,6vw,68px);font-weight:900;
+  color:var(--ink);line-height:1.0;letter-spacing:-.02em;
+  margin-bottom:18px;
+}
+.give-heading em{font-style:italic}
+.give p{
+  font-size:16.5px;font-weight:300;
+  color:rgba(7,11,18,.65);line-height:1.8;
+  margin-bottom:36px;
+}
+.give-chips{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:10px;margin-top:20px;
+}
+.give-chip{
+  background:rgba(7,11,18,.1);
+  border:1px solid rgba(7,11,18,.15);
+  border-radius:2px;
+  padding:7px 16px;
+  font-size:11px;font-weight:600;letter-spacing:1px;
+  color:var(--ink);
+}
+
+/* ─────────────────────────────────────────────
+   BRIDGE OF HOPE
+───────────────────────────────────────────── */
+.boh{background:var(--ink-mid);padding:96px 24px}
+.boh-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:64px;align-items:center;
+}
+.boh .label{margin-bottom:18px}
+.boh .h-display{margin-bottom:20px}
+.boh-body{
+  font-size:15.5px;font-weight:300;
+  color:rgba(245,239,227,.6);line-height:1.85;margin-bottom:22px;
+}
+.boh-nums{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:4px;
+  overflow:hidden;margin-bottom:32px;
+}
+.boh-num{
+  background:var(--ink-mid);
+  padding:20px;text-align:center;
+}
+.boh-val{
+  font-family:var(--ff-stamp);font-size:38px;
+  color:var(--gold);line-height:1;margin-bottom:4px;
+}
+.boh-lbl{
+  font-size:10px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(245,239,227,.38);
+}
+.boh-img-wrap{
+  border-radius:8px;overflow:hidden;
+  position:relative;box-shadow:0 32px 80px rgba(0,0,0,.35);
+}
+.boh-img-wrap img{
+  width:100%;aspect-ratio:4/3;
+  object-fit:cover;object-position:top;
+}
+.boh-img-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top, rgba(7,11,18,.9), transparent);
+  padding:24px 20px 20px;
+}
+.boh-img-overlay strong{
+  display:block;font-family:var(--ff-display);font-size:17px;
+  color:var(--gold);margin-bottom:3px;
+}
+.boh-img-overlay span{font-size:13px;font-style:italic;color:rgba(245,239,227,.6)}
+
+/* ─────────────────────────────────────────────
+   PRAYER SECTION
+───────────────────────────────────────────── */
+.prayer{background:var(--paper);padding:96px 24px}
+.prayer-inner{max-width:820px;margin:0 auto;text-align:center}
+.prayer .label{color:var(--gold);justify-content:center;margin-bottom:18px}
+.prayer .label::before{background:var(--gold)}
+.prayer .h-display{color:var(--ink);margin-bottom:16px}
+.prayer .h-display em{color:var(--gold)}
+.prayer-sub{font-size:16.5px;font-weight:300;color:rgba(7,11,18,.6);line-height:1.8;margin-bottom:40px}
+.prayer-form{
+  background:var(--white);border-radius:8px;
+  padding:40px;text-align:left;
+  box-shadow:0 8px 48px rgba(0,0,0,.08);
+  border:1px solid rgba(7,11,18,.07);
+}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.fcol{display:flex;flex-direction:column;gap:6px}
+.fcol label{
+  font-size:10.5px;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;color:rgba(7,11,18,.4);
+}
+.fcol input,.fcol textarea{
+  border:1.5px solid rgba(7,11,18,.1);border-radius:3px;
+  padding:12px 14px;font-size:14px;font-weight:400;
+  color:var(--ink);background:var(--paper);
+  outline:none;transition:border-color .2s;width:100%;
+}
+.fcol input:focus,.fcol textarea:focus{border-color:var(--gold)}
+.fcol textarea{height:108px;resize:vertical}
+.ffull{grid-column:span 2}
+.prayer-submit{
+  width:100%;padding:15px;margin-top:4px;
+  background:var(--gold);color:var(--ink);
+  font-family:var(--ff-body);font-size:12px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  border-radius:3px;cursor:pointer;border:none;
+  transition:background .2s,transform .2s;
+}
+.prayer-submit:hover{background:var(--gold-lt);transform:translateY(-2px)}
+
+/* ─────────────────────────────────────────────
+   SOCIAL SECTION
+───────────────────────────────────────────── */
+.social{background:var(--ink-mid);padding:72px 24px}
+.social-inner{max-width:900px;margin:0 auto;text-align:center}
+.social .label{justify-content:center;margin-bottom:18px}
+.social .label::before{background:var(--gold)}
+.social-heading{
+  font-family:var(--ff-display);font-size:clamp(28px,4vw,44px);font-weight:700;
+  color:var(--white);margin-bottom:10px;
+}
+.social-heading em{font-style:italic;color:var(--gold)}
+.social-sub{font-size:15px;font-weight:300;color:rgba(245,239,227,.45);margin-bottom:36px}
+.social-links{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:14px;
+}
+.slink{
+  display:flex;align-items:center;gap:10px;
+  padding:13px 22px;
+  border:1px solid var(--line);border-radius:3px;
+  font-size:12.5px;font-weight:500;
+  color:rgba(245,239,227,.6);
+  transition:border-color .2s,color .2s,background .2s,transform .2s;
+}
+.slink:hover{
+  border-color:var(--gold);color:var(--gold);
+  background:var(--mist);transform:translateY(-2px);
+}
+.slink i{font-size:15px;width:16px;text-align:center}
+.slink-fb:hover{color:#1877F2;border-color:#1877F2}
+.slink-ig:hover{color:#E1306C;border-color:#E1306C}
+.slink-yt:hover{color:#FF0000;border-color:#FF0000}
+.slink-x:hover{color:var(--cream);border-color:var(--cream)}
+.slink-pod:hover{color:#9B59B6;border-color:#9B59B6}
+
+/* ─────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────── */
+footer{background:#040810;color:rgba(245,239,227,.45);padding:64px 24px 28px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{
+  display:grid;grid-template-columns:1.6fr repeat(3,1fr);
+  gap:48px;
+  padding-bottom:48px;
+  border-bottom:1px solid rgba(245,239,227,.06);
+}
+.f-brand img{height:34px;margin-bottom:16px;filter:brightness(.8)}
+.f-brand-name{display:none;font-family:var(--ff-stamp);font-size:22px;color:var(--gold);letter-spacing:2px;margin-bottom:16px}
+.f-brand p{font-size:13.5px;font-weight:300;line-height:1.75;margin-bottom:22px}
+.f-col h4{
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:18px;
+}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.f-col ul li a{font-size:13.5px;font-weight:300;color:rgba(245,239,227,.45);transition:color .18s}
+.f-col ul li a:hover{color:var(--gold)}
+.footer-bottom{
+  padding-top:26px;
+  display:flex;flex-wrap:wrap;
+  justify-content:space-between;align-items:center;
+  gap:12px;font-size:11.5px;
+}
+.footer-bottom a{color:var(--gold)}
+.footer-bottom a:hover{color:var(--gold-lt)}
+
+/* ─────────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────────── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0}to{opacity:1}
+}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease-silk),transform .6s var(--ease-silk)}
+.reveal.vis{opacity:1;transform:none}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media(max-width:1100px){
+  .hero-body{grid-template-columns:1fr}
+  .tv-card{display:none}
+  .pastor-grid{grid-template-columns:1fr}
+  .pastor-img img{max-height:440px;width:100%;object-position:top}
+  .pastor-content{padding:48px 32px 56px}
+  .broadcast-inner{grid-template-columns:1fr}
+  .devot-inner{grid-template-columns:1fr}
+  .boh-inner{grid-template-columns:1fr}
+  .offers-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;display:grid}
+  .offer-feat,.offer-sec1,.offer-sm1,.offer-sm2,.offer-sm3{grid-column:auto;grid-row:auto}
+  .campaigns-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}
+  .ccard-big{grid-column:span 2;aspect-ratio:16/7}
+  .ccard-tall{grid-row:auto}
+  .ccard{aspect-ratio:4/3}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+  .metrics-inner{grid-template-columns:repeat(2,1fr)}
+  .strip{height:220px}
+}
+
+@media(max-width:768px){
+  .nav-links,.nav-actions{display:none}
+  .hamburger{display:flex}
+  .hero-body{padding:80px 16px 64px}
+  .hero-title{font-size:clamp(46px,13vw,68px)}
+  .hero-ctas{flex-direction:column;width:100%;max-width:300px}
+  .hero-ctas .btn{width:100%}
+  .strip{grid-template-columns:1fr;height:240px}
+  .strip-cell:not(:first-child){display:none}
+  .offers-grid{grid-template-columns:1fr}
+  .campaigns-grid{grid-template-columns:1fr}
+  .ccard-big{grid-column:auto}
+  .ccard{aspect-ratio:4/3}
+  .min-scroll .mcard{flex:0 0 280px}
+  .metrics-inner{grid-template-columns:1fr 1fr}
+  .metric{padding:24px 16px}
+  .frow{grid-template-columns:1fr}
+  .ffull{grid-column:auto}
+  .footer-top{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center;gap:8px}
+  .pastor-content{padding:32px 20px 44px}
+  .pastor-chips{display:none}
+  .give-chips{flex-direction:column;align-items:center}
+  .give-chips .give-chip{width:100%;max-width:260px;text-align:center}
+  .boh-nums{grid-template-columns:1fr 1fr}
+  .prayer-form{padding:24px 18px}
+  .section-btns-row{flex-direction:column;width:100%;max-width:300px}
+  .section-btns-row .btn{width:100%}
+  .broadcast .btn-row{flex-direction:column;max-width:300px}
+  .broadcast .btn-row .btn{width:100%}
+  .boh .btn-row{flex-direction:column;max-width:300px}
+  .boh .btn-row .btn{width:100%}
+  .pastor .btn-row{flex-direction:column;max-width:300px}
+  .pastor .btn-row .btn{width:100%}
+  .devot .btn-row{flex-direction:column;max-width:300px}
+  .devot .btn-row .btn{width:100%}
+  .social-links{gap:8px}
+  .slink{padding:11px 16px;font-size:12px}
+}
+@media(max-width:480px){
+  .hero-title{font-size:clamp(40px,14vw,58px)}
+  .campaigns-grid{gap:10px}
+  .metrics-inner{grid-template-columns:1fr 1fr}
+  .metric-num{font-size:38px}
+  .ann-bar{font-size:11px}
+}
+
+/* Btn row flex util */
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     ANNOUNCEMENT BAR
+═══════════════════════════════════════════ -->
+<div class="ann-bar">
+  <span class="ann-pulse"></span>
+  <span><strong>New Series:</strong> "Pentecost If…" is now available</span>
+  <span>·</span>
+  <a href="https://secure.rodparsley.com/Order_First.aspx?ostr=TaJXo1AyD%2b8%3d" target="_blank">Give Today →</a>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="https://www.rodparsley.com">
+      <img src="https://www.rodparsley.tv/assets/site/images/logo_slate.png"
+           alt="Breakthrough with Rod Parsley"
+           onerror="this.style.display='none';document.querySelector('.nav-logo-fallback').style.display='block'">
+      <span class="nav-logo-fallback">BREAKTHROUGH</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="https://www.rodparsley.tv" target="_blank">Watch</a></li>
+      <li><a href="https://www.rodparsley.com/findastation" target="_blank">Find a Station</a></li>
+      <li><a href="https://store.rodparsley.com" target="_blank">Resources</a></li>
+      <li><a href="https://www.rodparsley.com/dailydevotion" target="_blank">Devotional</a></li>
+      <li><a href="https://cityharvest.network" target="_blank">Ministries</a></li>
+      <li><a href="https://www.rodparsley.com/prayer" target="_blank">Prayer</a></li>
+      <li><a href="https://whc.life" target="_blank">WHC</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="https://www.rodparsley.tv" target="_blank">Watch Live</a>
+      <a class="btn btn-danger" href="https://secure.rodparsley.com/Order_First.aspx?ostr=TaJXo1AyD%2b8%3d" target="_blank"><i class="fa-solid fa-heart" style="font-size:10px"></i> Donate</a>
+    </div>
+    <button class="hamburger" onclick="toggleDrawer()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<nav class="drawer" id="drawer" aria-hidden="true">
+  <button class="drawer-close" onclick="toggleDrawer()">×</button>
+  <a href="https://www.rodparsley.tv" target="_blank">Watch Online</a>
+  <a href="https://www.rodparsley.com/findastation" target="_blank">Find a Local Station</a>
+  <a href="https://store.rodparsley.com" target="_blank">Offers &amp; Resources</a>
+  <a href="https://www.rodparsley.com/dailydevotion" target="_blank">Daily Devotional</a>
+  <a href="https://cityharvest.network" target="_blank">City Harvest Network</a>
+  <a href="https://valor.edu" target="_blank">Valor Ministries</a>
+  <a href="https://www.rodparsley.com/bridgeofhope" target="_blank">Bridge of Hope</a>
+  <a href="https://whc.life" target="_blank">World Harvest Church</a>
+  <a href="https://www.rodparsley.com/prayer" target="_blank">Prayer Request</a>
+  <div class="drawer-btns">
+    <a class="btn btn-ghost-gold" href="https://www.rodparsley.tv" target="_blank">Watch Live</a>
+    <a class="btn btn-danger" href="https://secure.rodparsley.com/Order_First.aspx?ostr=TaJXo1AyD%2b8%3d" target="_blank"><i class="fa-solid fa-heart"></i> Donate Now</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO — SLIDESHOW
+═══════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-slides">
+    <div class="hslide on" style="background-image:url('https://ik.imagekit.io/vddpcxj7e/whc/DSC08359.jpeg?tr=f-auto,q-auto,w-1800')"></div>
+    <div class="hslide"    style="background-image:url('https://ik.imagekit.io/vddpcxj7e/whc/DSC00483.JPG?tr=f-auto,q-auto,w-1800')"></div>
+    <div class="hslide"    style="background-image:url('https://ik.imagekit.io/vddpcxj7e/whc/_A7E5998.jpg?tr=f-auto,q-auto,w-1800')"></div>
+    <div class="hslide"    style="background-image:url('https://ik.imagekit.io/vddpcxj7e/whc/A7308223.JPG?tr=f-auto,q-auto,w-1800')"></div>
+    <div class="hslide"    style="background-image:url('https://ik.imagekit.io/vddpcxj7e/whc/DSC00552.JPG?tr=f-auto,q-auto,w-1800')"></div>
+    <div class="hslide"    style="background-image:url('https://ik.imagekit.io/vddpcxj7e/whc/93FEBC14-B493-4B06-8A27-8BA35B18071C_L0_001-4_5_2026,%202_17_06%20PM.png?tr=f-auto,q-auto,w-1800')"></div>
+  </div>
+  <div class="hero-veil"></div>
+  <div class="hero-tint"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-body">
+    <!-- LEFT -->
+    <div class="hero-text">
+      <div class="hero-kicker">
+        <div class="hero-kicker-line"></div>
+        <span>Breakthrough with Rod Parsley</span>
+      </div>
+      <h1 class="hero-title">
+        Your<br>
+        <em>Break</em><span class="thin">through</span><br>
+        Begins<br>
+        Now
+      </h1>
+      <p class="hero-sub">
+        Dynamic preaching. Unwavering faith. Five decades of changing lives — from Columbus, Ohio, to the ends of the earth. Experience the transforming power of God's Word.
+      </p>
+      <div class="hero-ctas btn-row">
+        <a class="btn btn-primary" href="https://www.rodparsley.tv" target="_blank">
+          <i class="fa-solid fa-play" style="font-size:10px"></i> Watch Now
+        </a>
+        <a class="btn btn-ghost" href="https://www.rodparsley.com/dailydevotion" target="_blank">Today's Devotion</a>
+        <a class="btn btn-danger" href="https://secure.rodparsley.com/Order_First.aspx?ostr=TaJXo1AyD%2b8%3d" target="_blank">
+          <i class="fa-solid fa-heart" style="font-size:10px"></i> Give Now
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Today on TV -->
+    <div class="tv-card">
+      <div class="tv-head">
+        <span>Today on TV</span>
+        <div class="on-air"><div class="on-dot"></div>On Air</div>
+      </div>
+      <div class="tv-tabs">
+        <div class="tv-tab on" onclick="switchTV(0)">Breakthrough</div>
+        <div class="tv-tab" onclick="switchTV(1)">Rod Parsley Now</div>
+      </div>
+      <div class="tv-panel on" id="tvp0">
+        <div class="tv-thumb">
+          <img src="https://ik.imagekit.io/vddpcxj7e/whc/DSC08359.jpeg?tr=f-auto,q-auto,w-600" alt="Breakthrough">
+          <a class="tv-play" href="https://www.rodparsley.tv" target="_blank">
+            <div class="tv-play-circle"><i class="fa-solid fa-play"></i></div>
+          </a>
+        </div>
+        <div class="tv-show-name">Breakthrough with Rod Parsley</div>
+        <div class="tv-meta">Weekly Broadcast &nbsp;·&nbsp; <strong>Check Local Listings</strong></div>
+        <a class="tv-watch" href="https://www.rodparsley.tv" target="_blank">
+          <i class="fa-solid fa-play" style="font-size:9px"></i> Watch Full Broadcast
+        </a>
+      </div>
+      <div class="tv-panel" id="tvp1">
+        <div class="tv-thumb">
+          <img src="https://ik.imagekit.io/vddpcxj7e/whc/_A7E5998.jpg?tr=f-auto,q-auto,w-600" alt="Rod Parsley Now">
+          <a class="tv-play" href="https://www.rodparsley.tv" target="_blank">
+            <div class="tv-play-circle"><i class="fa-solid fa-play"></i></div>
+          </a>
+        </div>
+        <div class="tv-show-name">Rod Parsley Now</div>
+        <div class="tv-meta">Daily Broadcast &nbsp;·&nbsp; <strong>Mon – Fri</strong></div>
+        <a class="tv-watch" href="https://www.rodparsley.tv" target="_blank">
+          <i class="fa-solid fa-play" style="font-size:9px"></i> Watch Today's Episode
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide indicators -->
+  <div class="hero-dots">
+    <button class="hdot on" onclick="goSlide(0)"></button>
+    <button class="hdot" onclick="goSlide(1)"></button>
+    <button class="hdot" onclick="goSlide(2)"></button>
+    <button class="hdot" onclick="goSlide(3)"></button>
+    <button class="hdot" onclick="goSlide(4)"></button>
+    <button class="hdot" onclick="goSlide(5)"></button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TICKER
+═══════════════════════════════════════════ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker">
+    <div class="ticker-item"><div class="ticker-dot"></div><span>New Series — "Pentecost If…" now available</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Bridge of Hope — Feeding the nations, one family at a time</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Dominion Camp Meeting — July 3–5 · Canal Winchester, OH</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Valor Christian College — Equipping the next generation</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Find Breakthrough on a local station near you</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Rod Parsley — 50 Years of Gospel Ministry</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>New Series — "Pentecost If…" now available</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Bridge of Hope — Feeding the nations, one family at a time</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Dominion Camp Meeting — July 3–5 · Canal Winchester, OH</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Valor Christian College — Equipping the next generation</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Find Breakthrough on a local station near you</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Rod Parsley — 50 Years of Gospel Ministry</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     METRICS
+═══════════════════════════════════════════ -->
+<div class="metrics">
+  <div class="metrics-inner">
+    <div class="metric reveal">
+      <div class="metric-num" data-target="50">0</div>
+      <div class="metric-lbl">Years of Ministry</div>
+    </div>
+    <div class="metric reveal">
+      <div class="metric-num">100M+</div>
+      <div class="metric-lbl">Lives Touched</div>
+    </div>
+    <div class="metric reveal">
+      <div class="metric-num">200+</div>
+      <div class="metric-lbl">Nations Reached</div>
+    </div>
+    <div class="metric reveal">
+      <div class="metric-num">365</div>
+      <div class="metric-lbl">Daily Devotionals</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PASTOR — Cinematic portrait
+═══════════════════════════════════════════ -->
+<section class="pastor">
+  <div class="pastor-grid" style="max-width:1400px;margin:0 auto">
+    <div class="pastor-img">
+      <img src="https://ik.imagekit.io/vddpcxj7e/pastor-rod.jpg?tr=f-auto,q-auto,w-1200"
+           alt="Pastor Rod Parsley" loading="lazy">
+      <div class="pastor-img-fade"></div>
+      <div class="pastor-stamp">50</div>
+    </div>
+    <div class="pastor-content">
+      <span class="label">Founder &amp; Senior Pastor</span>
+      <h2 class="h-display">Meet<br><em>Pastor Rod</em><br>Parsley</h2>
+      <p class="pastor-body">
+        Rod Parsley is one of America's foremost voices for the Gospel — a passionate preacher, prolific author, and pioneer in Christian social action whose impact has touched millions across every continent.
+      </p>
+      <p class="pastor-body" style="margin-bottom:0">
+        For five decades, he has led World Harvest Church with a bold message of hope, healing, and revival — reaching nations through the Breakthrough broadcast.
+      </p>
+      <div class="pastor-quote">
+        <span class="openquote">"</span>
+        <q>When you step into the presence of God, everything can change in a moment. Your breakthrough is not ahead of you — it is in the Word before you right now.</q>
+        <cite>— Pastor Rod Parsley</cite>
+      </div>
+      <div class="pastor-chips">
+        <div class="pastor-chip">50+ Years Ministry</div>
+        <div class="pastor-chip">Global Television</div>
+        <div class="pastor-chip">Prolific Author</div>
+        <div class="pastor-chip">Social Reformer</div>
+      </div>
+      <div class="btn-row pastor btn-row">
+        <a class="btn btn-primary" href="https://www.rodparsley.com/aboutrod" target="_blank">About Pastor Rod</a>
+        <a class="btn btn-ghost" href="https://whc.life/our-pastor" target="_blank">His Church</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     BROADCAST / WATCH
+═══════════════════════════════════════════ -->
+<section class="broadcast">
+  <div class="broadcast-inner">
+    <div>
+      <span class="label" style="margin-bottom:22px">On Television</span>
+      <h2 class="h-display" style="color:var(--ink);margin-bottom:18px">
+        Watch <em>Breakthrough</em><br>on TV &amp; Online
+      </h2>
+      <p class="broadcast-body">
+        Pastor Rod Parsley's weekly and daily broadcasts bring the uncompromising Word of God into your home — filled with power, healing, and breakthrough. Tune in on television or stream any episode, anytime.
+      </p>
+      <div class="sched reveal">
+        <div class="sched-head">Current Broadcasts</div>
+        <div class="sched-row">
+          <span class="sched-show">Breakthrough with Rod Parsley</span>
+          <span class="sched-time">Weekly · Check Listings</span>
+        </div>
+        <div class="sched-row">
+          <span class="sched-show">Rod Parsley Now</span>
+          <span class="sched-time">Mon – Fri · Daily</span>
+        </div>
+        <div class="sched-row">
+          <span class="sched-show">World Harvest Live</span>
+          <span class="sched-time">Sundays · 10:00 AM ET</span>
+        </div>
+      </div>
+      <div class="btn-row broadcast btn-row">
+        <a class="btn btn-primary" href="https://www.rodparsley.tv" target="_blank">Watch Online</a>
+        <a class="btn btn-ghost-gold" href="https://www.rodparsley.com/findastation" target="_blank">Find a Station</a>
+      </div>
+    </div>
+    <div class="broadcast-video reveal">
+      <div class="bv-thumb">
+        <img src="https://ik.imagekit.io/vddpcxj7e/whc/DSC00483.JPG?tr=f-auto,q-auto,w-900"
+             alt="Watch Breakthrough" loading="lazy">
+        <a class="bv-overlay" href="https://www.rodparsley.tv" target="_blank">
+          <div class="bv-btn"><i class="fa-solid fa-play bv-btn" style="color:var(--ink);font-size:22px;margin-left:4px;background:none;width:auto;height:auto;border-radius:0;box-shadow:none"></i></div>
+          <span>Watch Latest Episode</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PHOTO STRIP
+═══════════════════════════════════════════ -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-cell">
+    <img src="https://ik.imagekit.io/vddpcxj7e/whc/A7308223.JPG?tr=f-auto,q-auto,w-700" alt="Rod Parsley" loading="lazy">
+    <div class="strip-veil"></div>
+    <div class="strip-caption">Ministry in Action</div>
+  </div>
+  <div class="strip-cell">
+    <img src="https://ik.imagekit.io/vddpcxj7e/whc/DSC00552.JPG?tr=f-auto,q-auto,w-700" alt="Rod Parsley" loading="lazy">
+    <div class="strip-veil"></div>
+    <div class="strip-caption">Proclaiming the Word</div>
+  </div>
+  <div class="strip-cell">
+    <img src="https://ik.imagekit.io/vddpcxj7e/whc/93FEBC14-B493-4B06-8A27-8BA35B18071C_L0_001-4_5_2026,%202_17_06%20PM.png?tr=f-auto,q-auto,w-700" alt="Rod Parsley" loading="lazy">
+    <div class="strip-veil"></div>
+    <div class="strip-caption">Leading with Purpose</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     OFFERS — Editorial grid
+═══════════════════════════════════════════ -->
+<section class="offers">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:0">
+      <div>
+        <span class="label" style="margin-bottom:16px">Resources &amp; Offers</span>
+        <h2 class="h-display">Equip Your <em>Faith</em></h2>
+      </div>
+      <a class="btn btn-ghost-gold" href="https://store.rodparsley.com" target="_blank" style="margin-bottom:4px">Browse All <i class="fa-solid fa-arrow-right" style="font-size:10px"></i></a>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-feat reveal">
+        <div class="ocard">
+          <div class="ocard-img">
+            <img src="https://ik.imagekit.io/vddpcxj7e/whc/_A7E5998.jpg?tr=f-auto,q-auto,w-900" alt="Pentecost Campaign" loading="lazy">
+            <div class="ocard-badge">Featured</div>
+          </div>
+          <div class="ocard-body">
+            <div class="ocard-tag">New Release</div>
+            <h3 class="ocard-title">Pentecost If… — The End-Time Outpouring</h3>
+            <p class="ocard-desc">Pastor Rod Parsley's landmark teaching on the greatest spiritual harvest before the return of Christ. A powerful resource to equip you for such a time as this.</p>
+            <a class="ocard-link" href="https://store.rodparsley.com" target="_blank">Get Your Copy <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="offer-sec1 reveal">
+        <div class="ocard" style="height:100%">
+          <div class="ocard-img">
+            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500&q=80" alt="Hope Devotional" loading="lazy">
+          </div>
+          <div class="ocard-body">
+            <div class="ocard-tag">Devotional Book</div>
+            <h3 class="ocard-title">The Hope Devotional Bible</h3>
+            <p class="ocard-desc">Psalms and Proverbs with Pastor Parsley's daily devotionals to keep your hope strong all year long.</p>
+            <a class="ocard-link" href="https://store.rodparsley.com/the-hope-devotional-book" target="_blank">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="offer-sm1 reveal">
+        <div class="ocard" style="height:100%">
+          <div class="ocard-img">
+            <img src="https://images.unsplash.com/photo-1583484963886-cfe2bff2945f?w=400&q=80" alt="Everyday Matters" loading="lazy">
+          </div>
+          <div class="ocard-body">
+            <div class="ocard-tag">Devotional</div>
+            <h3 class="ocard-title">Everyday Matters</h3>
+            <p class="ocard-desc">Daily encouragement for life's real pressures from Rod and Joni Parsley.</p>
+            <a class="ocard-link" href="https://store.rodparsley.com/everyday-matters-devotional" target="_blank">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="offer-sm2 reveal">
+        <div class="ocard" style="height:100%">
+          <div class="ocard-img">
+            <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=80" alt="Message Series" loading="lazy">
+          </div>
+          <div class="ocard-body">
+            <div class="ocard-tag">Message Series</div>
+            <h3 class="ocard-title">Spirit &amp; Power Series</h3>
+            <p class="ocard-desc">Ignite your walk with God through this anointed message collection.</p>
+            <a class="ocard-link" href="https://store.rodparsley.com" target="_blank">Get It Now <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="offer-sm3 reveal">
+        <div class="ocard" style="height:100%">
+          <div class="ocard-img">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80" alt="Camp Meeting" loading="lazy">
+          </div>
+          <div class="ocard-body">
+            <div class="ocard-tag">Event</div>
+            <h3 class="ocard-title">Dominion Camp Meeting 2026</h3>
+            <p class="ocard-desc">July 3–5 · Canal Winchester, OH. Don't miss this historic gathering.</p>
+            <a class="ocard-link" href="https://dominioncampmeeting.com" target="_blank">Register <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     DAILY DEVOTIONAL
+═══════════════════════════════════════════ -->
+<section class="devot">
+  <div class="devot-inner" style="max-width:1100px;margin:0 auto">
+    <div class="devot-text">
+      <span class="label" style="margin-bottom:20px">Daily Devotional</span>
+      <h2 class="h-display" style="margin-bottom:20px">Start Every Day<br><em>in the Word</em></h2>
+      <p>
+        Pastor Rod Parsley's daily devotionals are a wellspring of scriptural truth, practical insight, and spiritual fire to anchor your day in God's promises. Join thousands who begin each morning with Breakthrough.
+      </p>
+      <div class="btn-row devot btn-row" style="margin-top:28px">
+        <a class="btn btn-primary" href="https://www.rodparsley.com/dailydevotion" target="_blank">Read Today's Devotion</a>
+        <a class="btn btn-ghost" href="https://store.rodparsley.com" target="_blank">Get the Book</a>
+      </div>
+    </div>
+    <div class="devot-card reveal">
+      <div class="devot-date-row">
+        <div class="devot-cal">
+          <div class="devot-cal-mon">May</div>
+          <div class="devot-cal-day">19</div>
+        </div>
+        <div class="devot-info">
+          <h4>Walking in Supernatural Peace</h4>
+          <p>Today's Devotional · May 19, 2026</p>
+        </div>
+      </div>
+      <div class="devot-verse">"And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus."</div>
+      <div class="devot-ref">Philippians 4:7 — KJV</div>
+      <div class="devot-excerpt">In the midst of life's storms, God's peace is not the absence of conflict — it is His presence in the middle of it. Today, choose to anchor your heart in the promises of God...</div>
+      <a class="btn btn-primary" href="https://www.rodparsley.com/dailydevotion" target="_blank" style="width:100%;border-radius:3px">Continue Reading <i class="fa-solid fa-arrow-right" style="font-size:10px"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CAMPAIGNS
+═══════════════════════════════════════════ -->
+<section class="campaigns">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:32px">
+      <div>
+        <span class="label" style="margin-bottom:16px">What God Is Doing</span>
+        <h2 class="h-display">Current <em>Campaigns</em></h2>
+      </div>
+    </div>
+    <div class="campaigns-grid">
+      <div class="ccard ccard-big reveal">
+        <img src="https://ik.imagekit.io/vddpcxj7e/whc/DSC08359.jpeg?tr=f-auto,q-auto,w-900" alt="Pentecost Campaign" loading="lazy">
+        <div class="ccard-veil"></div>
+        <div class="ccard-body">
+          <div class="ccard-tag">Active Campaign</div>
+          <div class="ccard-title">Pentecost If… Revival Campaign</div>
+          <a class="ccard-arrow" href="https://store.rodparsley.com" target="_blank">
+            Explore <i class="fa-solid fa-arrow-right" style="font-size:9px"></i>
+          </a>
+        </div>
+      </div>
+      <div class="ccard ccard-tall reveal">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=500&q=80" alt="Bridge of Hope" loading="lazy">
+        <div class="ccard-veil"></div>
+        <div class="ccard-body">
+          <div class="ccard-tag">Missions</div>
+          <div class="ccard-title">Bridge of Hope — Feed a Family</div>
+          <a class="ccard-arrow" href="https://secure.rodparsley.com/Order_First.aspx?ostr=TaJXo1AyD%2b8%3d" target="_blank">
+            Give Now <i class="fa-solid fa-arrow-right" style="font-size:9px"></i>
+          </a>
+        </div>
+      </div>
+      <div class="ccard reveal">
+        <img src="https://ik.imagekit.io/vddpcxj7e/whc/DSC00552.JPG?tr=f-auto,q-auto,w-500" alt="50th Anniversary" loading="lazy">
+        <div class="ccard-veil"></div>
+        <div class="ccard-body">
+          <div class="ccard-tag">Special</div>
+          <div class="ccard-title">50-Year Celebration Collection</div>
+          <a class="ccard-arrow" href="https://store.rodparsley.com" target="_blank">
+            Learn More <i class="fa-solid fa-arrow-right" style="font-size:9px"></i>
+          </a>
+        </div>
+      </div>
+      <div class="ccard reveal">
+        <img src="https://ik.imagekit.io/vddpcxj7e/whc/A7308223.JPG?tr=f-auto,q-auto,w-500" alt="Camp Meeting" loading="lazy">
+        <div class="ccard-veil"></div>
+        <div class="ccard-body">
+          <div class="ccard-tag">Upcoming Event</div>
+          <div class="ccard-title">Dominion Camp Meeting — July 3–5</div>
+          <a class="ccard-arrow" href="https://dominioncampmeeting.com" target="_blank">
+            Register <i class="fa-solid fa-arrow-right" style="font-size:9px"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     MINISTRIES — Horizontal scroll
+═══════════════════════════════════════════ -->
+<section class="ministries">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:12px">
+      <div>
+        <span class="label" style="margin-bottom:16px">Ministry Network</span>
+        <h2 class="h-display">Extending the <em>Kingdom</em></h2>
+      </div>
+    </div>
+    <p class="scroll-hint" style="margin-top:8px">Scroll to explore <i class="fa-solid fa-arrow-right"></i></p>
+  </div>
+  <div class="min-scroll">
+    <!-- Valor — seasonal featured -->
+    <div class="mcard mcard-feat">
+      <div class="mcard-img">
+        <img src="https://ik.imagekit.io/vddpcxj7e/whc/93FEBC14-B493-4B06-8A27-8BA35B18071C_L0_001-4_5_2026,%202_17_06%20PM.png?tr=f-auto,q-auto,w-900" alt="Valor" loading="lazy">
+        <div class="seasonal"><i class="fa-solid fa-fire" style="font-size:9px"></i> Featured This Season</div>
+      </div>
+      <div class="mcard-body">
+        <div class="mcard-tag">Education &amp; Leadership</div>
+        <h3 class="mcard-title">Valor Christian College</h3>
+        <p class="mcard-desc">Equipping the next generation of faith-filled leaders — academically rigorous, spiritually vibrant, and purpose-driven. Rooted in the legacy of Breakthrough.</p>
+        <a class="mcard-lnk" href="https://valor.edu" target="_blank">Explore Valor <i class="fa-solid fa-arrow-right" style="font-size:9px"></i></a>
+      </div>
+    </div>
+    <!-- City Harvest -->
+    <div class="mcard">
+      <div class="mcard-img">
+        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=500&q=80" alt="City Harvest Network" loading="lazy">
+      </div>
+      <div class="mcard-body">
+        <div class="mcard-tag">Church Network</div>
+        <h3 class="mcard-title">City Harvest Network</h3>
+        <p class="mcard-desc">A family of churches bringing revival and community impact to cities and towns across America under the covering of Pastor Rod Parsley.</p>
+        <a class="mcard-lnk" href="https://cityharvest.network" target="_blank">Visit CHN <i class="fa-solid fa-arrow-right" style="font-size:9px"></i></a>
+      </div>
+    </div>
+    <!-- WHC -->
+    <div class="mcard">
+      <div class="mcard-img">
+        <img src="https://images.unsplash.com/photo-1548048026-5a1a941d93d3?w=500&q=80" alt="World Harvest Church" loading="lazy">
+      </div>
+      <div class="mcard-body">
+        <div class="mcard-tag">Home Church</div>
+        <h3 class="mcard-title">World Harvest Church</h3>
+        <p class="mcard-desc">The home of miracles and revival in Canal Winchester, Ohio. Join in person or online every Sunday at 10:00 AM ET.</p>
+        <a class="mcard-lnk" href="https://whc.life" target="_blank">Visit WHC <i class="fa-solid fa-arrow-right" style="font-size:9px"></i></a>
+      </div>
+    </div>
+    <!-- CMC -->
+    <div class="mcard">
+      <div class="mcard-img">
+        <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=500&q=80" alt="Center for Moral Clarity" loading="lazy">
+      </div>
+      <div class="mcard-body">
+        <div class="mcard-tag">Social Reform</div>
+        <h3 class="mcard-title">Center for Moral Clarity</h3>
+        <p class="mcard-desc">A bold prophetic voice on the moral issues of our generation — standing for Biblical truth in America's public square.</p>
+        <a class="mcard-lnk" href="https://www.rodparsley.com/ministries" target="_blank">Learn More <i class="fa-solid fa-arrow-right" style="font-size:9px"></i></a>
+      </div>
+    </div>
+    <!-- Bridge of Hope ministry card -->
+    <div class="mcard">
+      <div class="mcard-img">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=500&q=80" alt="Bridge of Hope" loading="lazy">
+      </div>
+      <div class="mcard-body">
+        <div class="mcard-tag">Global Missions</div>
+        <h3 class="mcard-title">Bridge of Hope</h3>
+        <p class="mcard-desc">Delivering food, medicine, and the love of Christ to the world's most vulnerable communities across 100+ nations.</p>
+        <a class="mcard-lnk" href="https://www.rodparsley.com/bridgeofhope" target="_blank">Learn More <i class="fa-solid fa-arrow-right" style="font-size:9px"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     BRIDGE OF HOPE
+═══════════════════════════════════════════ -->
+<section class="boh">
+  <div class="boh-inner">
+    <div class="reveal">
+      <span class="label" style="margin-bottom:18px">Global Outreach</span>
+      <h2 class="h-display" style="margin-bottom:20px">Bridge of Hope<br><em>Missions</em></h2>
+      <p class="boh-body">Bridge of Hope is Breakthrough's global humanitarian arm — delivering food, medicine, clean water, and the love of Christ to the world's most vulnerable. Every gift you give reaches the unreachable.</p>
+      <p class="boh-body">From sub-Saharan Africa to Southeast Asia, Bridge of Hope has provided hope for today and help for tomorrow to millions of forgotten children and families.</p>
+      <div class="boh-nums">
+        <div class="boh-num"><div class="boh-val">50M+</div><div class="boh-lbl">Meals Provided</div></div>
+        <div class="boh-num"><div class="boh-val">100+</div><div class="boh-lbl">Nations Served</div></div>
+        <div class="boh-num"><div class="boh-val">30+</div><div class="boh-lbl">Years Active</div></div>
+        <div class="boh-num"><div class="boh-val">∞</div><div class="boh-lbl">Lives Changed</div></div>
+      </div>
+      <div class="btn-row boh btn-row">
+        <a class="btn btn-primary" href="https://secure.rodparsley.com/Order_First.aspx?ostr=TaJXo1AyD%2b8%3d" target="_blank">Give to Bridge of Hope</a>
+        <a class="btn btn-ghost" href="https://www.rodparsley.com/bridgeofhope" target="_blank">Learn More</a>
+      </div>
+    </div>
+    <div class="boh-img-wrap reveal">
+      <img src="https://ik.imagekit.io/vddpcxj7e/whc/DSC00552.JPG?tr=f-auto,q-auto,w-800" alt="Bridge of Hope" loading="lazy">
+      <div class="boh-img-overlay">
+        <strong>Bridge of Hope</strong>
+        <span>"Hope for today. Help for tomorrow."</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GIVE
+═══════════════════════════════════════════ -->
+<section class="give">
+  <div class="give-inner">
+    <span class="label" style="margin-bottom:20px">Your Partnership Matters</span>
+    <h2 class="give-heading">Your Generosity<br><em>Changes Nations</em></h2>
+    <p>When you give to Breakthrough, you fuel the television broadcast, fund global missions, and help bring the life-transforming Word of God to millions who need it most.</p>
+    <a class="btn btn-dark" href="https://secure.rodparsley.com/Order_First.aspx?ostr=TaJXo1AyD%2b8%3d" target="_blank">
+      <i class="fa-solid fa-heart"></i> &nbsp;Donate Now
+    </a>
+    <div class="give-chips">
+      <div class="give-chip"><i class="fa-solid fa-lock" style="font-size:9px;margin-right:4px"></i> Secure Online</div>
+      <div class="give-chip"><i class="fa-solid fa-phone" style="font-size:9px;margin-right:4px"></i> 1-800-755-2839</div>
+      <div class="give-chip"><i class="fa-solid fa-envelope" style="font-size:9px;margin-right:4px"></i> PO Box 100 · Columbus, OH 43216</div>
+      <div class="give-chip"><i class="fa-solid fa-rotate" style="font-size:9px;margin-right:4px"></i> Monthly Partnership</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP 2 -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-cell">
+    <img src="https://ik.imagekit.io/vddpcxj7e/whc/DSC08359.jpeg?tr=f-auto,q-auto,w-700" alt="Rod Parsley" loading="lazy">
+    <div class="strip-veil"></div>
+    <div class="strip-caption">Breakthrough in Action</div>
+  </div>
+  <div class="strip-cell">
+    <img src="https://ik.imagekit.io/vddpcxj7e/whc/DSC00483.JPG?tr=f-auto,q-auto,w-700" alt="Rod Parsley" loading="lazy">
+    <div class="strip-veil"></div>
+    <div class="strip-caption">Reaching the Nations</div>
+  </div>
+  <div class="strip-cell">
+    <img src="https://ik.imagekit.io/vddpcxj7e/whc/_A7E5998.jpg?tr=f-auto,q-auto,w-700" alt="Rod Parsley" loading="lazy">
+    <div class="strip-veil"></div>
+    <div class="strip-caption">Fifty Years of Faith</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PRAYER
+═══════════════════════════════════════════ -->
+<section class="prayer">
+  <div class="prayer-inner">
+    <span class="label">Prayer</span>
+    <h2 class="h-display" style="color:var(--ink)">We Believe in the<br><em>Power of Prayer</em></h2>
+    <p class="prayer-sub">You are not alone. Pastor Rod Parsley and the Breakthrough prayer team are standing in agreement with you. Submit your request and receive prayer from our team today.</p>
+    <div class="prayer-form reveal">
+      <div class="frow">
+        <div class="fcol">
+          <label for="fn">First Name</label>
+          <input type="text" id="fn" name="firstname" placeholder="Your first name" autocomplete="given-name">
+        </div>
+        <div class="fcol">
+          <label for="ln">Last Name</label>
+          <input type="text" id="ln" name="lastname" placeholder="Your last name" autocomplete="family-name">
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fcol">
+          <label for="em">Email</label>
+          <input type="email" id="em" name="email" placeholder="your@email.com" autocomplete="email">
+        </div>
+        <div class="fcol">
+          <label for="ph">Phone (Optional)</label>
+          <input type="tel" id="ph" name="phone" placeholder="(000) 000-0000" autocomplete="tel">
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fcol ffull">
+          <label for="req">Your Prayer Request</label>
+          <textarea id="req" name="prayer" placeholder="Share your prayer need with us…"></textarea>
+        </div>
+      </div>
+      <button class="prayer-submit" type="submit">
+        <i class="fa-solid fa-paper-plane" style="margin-right:8px;font-size:11px"></i>
+        Submit Prayer Request
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SOCIAL
+═══════════════════════════════════════════ -->
+<section class="social">
+  <div class="social-inner">
+    <span class="label">Stay Connected</span>
+    <h2 class="social-heading">Follow <em>Pastor Rod Parsley</em></h2>
+    <p class="social-sub">Get the latest messages, devotionals, and behind-the-scenes content across all platforms.</p>
+    <div class="social-links">
+      <a class="slink slink-fb" href="https://www.facebook.com/rodparsley" target="_blank" rel="noopener">
+        <i class="fa-brands fa-facebook-f"></i> Facebook
+      </a>
+      <a class="slink slink-ig" href="https://www.instagram.com/rodparsley" target="_blank" rel="noopener">
+        <i class="fa-brands fa-instagram"></i> Instagram
+      </a>
+      <a class="slink slink-yt" href="https://www.youtube.com/@rodparsley" target="_blank" rel="noopener">
+        <i class="fa-brands fa-youtube"></i> YouTube
+      </a>
+      <a class="slink slink-x" href="https://x.com/rodparsley" target="_blank" rel="noopener">
+        <i class="fa-brands fa-x-twitter"></i> X / Twitter
+      </a>
+      <a class="slink slink-pod" href="https://www.rodparsley.com/podcast" target="_blank" rel="noopener">
+        <i class="fa-solid fa-podcast"></i> Podcast
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="f-brand">
+        <img src="https://www.rodparsley.tv/assets/site/images/logo_slate.png" alt="Breakthrough"
+             onerror="this.style.display='none';document.querySelector('.f-brand-name').style.display='block'">
+        <div class="f-brand-name">BREAKTHROUGH</div>
+        <p>Breakthrough with Rod Parsley has proclaimed the Gospel with power for over 50 years — transforming lives, healing the sick, and reaching the nations with the love of Jesus Christ.</p>
+        <a class="btn btn-danger" href="https://secure.rodparsley.com/Order_First.aspx?ostr=TaJXo1AyD%2b8%3d" target="_blank">
+          <i class="fa-solid fa-heart" style="font-size:10px"></i> Give Now
+        </a>
+      </div>
+      <div class="f-col">
+        <h4>Media</h4>
+        <ul>
+          <li><a href="https://www.rodparsley.tv" target="_blank">Watch Online</a></li>
+          <li><a href="https://www.rodparsley.com/findastation" target="_blank">Find a Local Station</a></li>
+          <li><a href="https://www.rodparsley.com/rodparsleynow" target="_blank">Rod Parsley Now</a></li>
+          <li><a href="https://www.rodparsley.com/broadcastschedule" target="_blank">Broadcast Schedule</a></li>
+          <li><a href="https://www.rodparsley.com/podcast" target="_blank">Podcast</a></li>
+          <li><a href="https://www.rodparsley.tv" target="_blank">RODPARSLEY.TV</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Ministries</h4>
+        <ul>
+          <li><a href="https://whc.life" target="_blank">World Harvest Church</a></li>
+          <li><a href="https://cityharvest.network" target="_blank">City Harvest Network</a></li>
+          <li><a href="https://www.rodparsley.com/bridgeofhope" target="_blank">Bridge of Hope</a></li>
+          <li><a href="https://valor.edu" target="_blank">Valor Christian College</a></li>
+          <li><a href="https://www.rodparsley.com/ministries" target="_blank">Center for Moral Clarity</a></li>
+          <li><a href="https://www.rodparsley.com/ministries" target="_blank">Harvest Prep School</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://www.rodparsley.com/dailydevotion" target="_blank">Daily Devotional</a></li>
+          <li><a href="https://store.rodparsley.com" target="_blank">Store</a></li>
+          <li><a href="https://www.rodparsley.com/prayer" target="_blank">Prayer Wall</a></li>
+          <li><a href="https://www.rodparsley.com/bible" target="_blank">Online Bible</a></li>
+          <li><a href="https://www.rodparsley.com/testimonies" target="_blank">Testimonies</a></li>
+          <li><a href="https://www.rodparsley.com/bornagain" target="_blank">Born Again?</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Breakthrough with Rod Parsley. All rights reserved.</span>
+      <span>PO Box 100 · Columbus, OH 43216 · <a href="tel:18007552839">1-800-755-2839</a></span>
+      <span>
+        <a href="https://www.rodparsley.com/privacy" target="_blank">Privacy</a> &nbsp;·&nbsp;
+        <a href="https://www.rodparsley.com/terms" target="_blank">Terms</a> &nbsp;·&nbsp;
+        <a href="https://www.rodparsley.com/financialintegrity" target="_blank">Financial Integrity</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+/* ── HERO SLIDESHOW ── */
+const slides = document.querySelectorAll('.hslide');
+const dots   = document.querySelectorAll('.hdot');
+let cur = 0, timer;
+
+function goSlide(n) {
+  slides[cur].classList.remove('on');
+  dots[cur].classList.remove('on');
+  cur = (n + slides.length) % slides.length;
+  slides[cur].classList.add('on');
+  dots[cur].classList.add('on');
+  resetT();
+}
+function resetT() {
+  clearInterval(timer);
+  timer = setInterval(() => goSlide(cur + 1), 6500);
+}
+resetT();
+document.querySelector('.hero').addEventListener('mouseenter', () => clearInterval(timer));
+document.querySelector('.hero').addEventListener('mouseleave', resetT);
+
+/* ── TV TABS ── */
+function switchTV(i) {
+  document.querySelectorAll('.tv-tab').forEach((t, x) => t.classList.toggle('on', x === i));
+  document.querySelectorAll('.tv-panel').forEach((p, x) => p.classList.toggle('on', x === i));
+}
+
+/* ── DRAWER ── */
+function toggleDrawer() {
+  const d = document.getElementById('drawer');
+  const open = d.classList.toggle('open');
+  d.setAttribute('aria-hidden', !open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+/* ── NAVBAR ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.style.borderBottomColor = scrollY > 60
+    ? 'rgba(200,164,90,.32)' : 'rgba(200,164,90,.18)';
+}, { passive: true });
+
+/* ── SCROLL REVEAL ── */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('vis'); ro.unobserve(e.target); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ── COUNTER ── */
+const co = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const t = parseInt(el.dataset.target);
+      if (isNaN(t)) return;
+      let v = 0, step = Math.ceil(t / 45);
+      const id = setInterval(() => {
+        v = Math.min(v + step, t);
+        el.textContent = v + '+';
+        if (v >= t) clearInterval(id);
+      }, 38);
+      co.unobserve(el);
+    }
+  });
+}, { threshold: .5 });
+document.querySelectorAll('[data-target]').forEach(el => co.observe(el));
+
+/* ── TICKER DUPE ── */
+const tk = document.getElementById('ticker');
+if (tk) tk.innerHTML += tk.innerHTML;
+</script>
+</body>
+</html>
